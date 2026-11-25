@@ -114,7 +114,7 @@ const Portfolio = () => {
         "An AI journalism tool that transforms any uploaded image into a professional, fact-based newspaper article. OpenAI vision analyzes people, objects, scenes, and context, then drafts a headline, lead, and body with strict anti-hallucination guardrails — supporting editing, history, and PDF/Word/Markdown export.",
       tags: ["React", "TypeScript", "OpenAI Vision", "TanStack", "Supabase"],
       liveUrl: "https://frame-to-facts.lovable.app",
-      repoUrl: "https://github.com/dkcngomes/frame-to-facts",
+      repoUrl: "https://github.com/dkcngomes/ai-frame-to-facts",
     },
     {
       name: "AI News",
@@ -130,7 +130,7 @@ const Portfolio = () => {
         "A climate-adaptive advisory platform that detects El Niño / La Niña, drought, flood, and heatwave signals, then recommends what to stock up on and which crops to plant before weather shifts. Features Google Gemini LLM re-ranking, interactive charts, a downloadable PDF survival report, live Sri Lanka market prices, and 5-language support.",
       tags: ["Next.js 16", ".NET 9", "Gemini AI", "Recharts", "i18n"],
       liveUrl: "https://climate-survival.netlify.app/",
-      repoUrl: "https://github.com/dkcngomes/climate-survival",
+      repoUrl: "https://github.com/dkcngomes/ai-climate-survival",
     },
     {
       name: "Secure Chat Room",
@@ -138,7 +138,7 @@ const Portfolio = () => {
         'A real-time chat platform with JWT-authenticated public ("General") and private DM rooms, image sharing, and an AI-agent-driven security layer that tracks sessions and emails an IP/GPS transcript on logout. Built with ASP.NET Core, SignalR, and a React + TypeScript frontend.',
       tags: [".NET 9", "SignalR", "React", "TypeScript", "AI Agent"],
       liveUrl: "https://kamare.netlify.app/chat",
-      repoUrl: "https://github.com/dkcngomes/chat-app",
+      repoUrl: "https://github.com/dkcngomes/full-stack-chat-app",
     },
     {
       name: "AI Creative Writing Canvas",
