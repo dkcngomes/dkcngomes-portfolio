@@ -462,7 +462,7 @@ const Portfolio = () => {
               <h3 className="text-lg font-bold text-slate-100 mb-2">🎓 Education</h3>
               <p className="text-indigo-400 font-medium">BEng (Hons) in Software Engineering</p>
               <p className="text-slate-400 text-sm mb-1">University of Westminster, United Kingdom</p>
-              <p className="text-slate-500 text-xs">Second Class Honours — First Division · Sep 2010 – Sep 2015</p>
+              <p className="text-slate-500 text-xs">Second Class Honours — First Division</p>
             </div>
 
             <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
