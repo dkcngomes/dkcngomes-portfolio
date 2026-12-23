@@ -1,94 +1,91 @@
 # Nipuna C. Gomes — Portfolio
 
-A modern, dark-themed single-page portfolio built with **React** and **Tailwind CSS**.
+A responsive, single-page portfolio built with React 18 and Tailwind CSS. It presents professional experience, skills, selected projects, education and certifications, and contact links.
 
----
+## Features
 
-## 🚀 Quick Start
+- Responsive navigation with a mobile menu
+- About, skills, career journey, projects, education, certifications, and contact sections
+- Expandable career entries; the two latest roles are open by default
+- Project cards with live demo and source links where available
+- SEO and social sharing metadata, structured data, sitemap, and robots file
+- Static production hosting on Netlify or Nginx, with Docker support
+
+## Requirements
+
+- Node.js and npm for local development and builds
+- Docker (optional) to build and run the container image
+
+## Local development
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
 npm start
+```
 
-# Build for production
+The development server starts at `http://localhost:3000`.
+
+Create an optimized production build with:
+
+```bash
 npm run build
 ```
 
----
+The generated static site is written to `build/`.
 
-## 🛠️ Personalise Your Content
+## Available npm scripts
 
-All your personal data lives in one place — open `src/App.jsx` and update the `DATA` object at the top of the file:
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the React development server |
+| `npm run build` | Create the production build in `build/` |
+| `npm test` | Run the Create React App test runner |
+| `npm run eject` | Eject Create React App configuration (irreversible) |
 
-```js
-const DATA = {
-  name: "Nipuna C. Gomes",
-  title: "...",          // Your job title / headline
-  email: "...",          // Your email address
-  phone: "...",          // Your phone number
-  github: "...",         // Your GitHub profile URL
-  linkedin: "...",       // Your LinkedIn profile URL
-  about: `...`,          // Your About Me bio
-  skills: [...],         // Your skills list
-  experience: [...],     // Work experience entries
-  projects: [...],       // Project showcase entries
-};
+## Project structure
+
+```text
+public/                 Static assets and page metadata
+  documents/            Downloadable CV
+  images/               Portfolio images
+src/
+  App.jsx               Portfolio content and page sections
+  Spotlight.jsx         Pointer spotlight effect
+  index.css             Global styles and Tailwind utilities
+  index.js              React entry point
+Dockerfile              Multi-stage build and Nginx runtime
+nginx.conf              Nginx static hosting configuration
+netlify.toml            Netlify build, redirect, and header settings
 ```
 
----
+## Updating portfolio content
 
-## 📦 Deploy to Netlify via GitHub
+Most page content is defined in `src/App.jsx` inside the `Portfolio` component. Update the `skills`, `experience`, and `projects` arrays there. The navigation, biography, education, certifications, and contact links are written directly in the component markup.
 
-### Step 1 — Push to GitHub
+Update page title, descriptions, social previews, canonical URL, and structured data in `public/index.html`. Replace the files under `public/images/` and `public/documents/` when updating the portrait or CV. The sitemap and robots directives are in `public/sitemap.xml` and `public/robots.txt`.
+
+The contact section uses email and profile links; it does not submit a web form.
+
+## Deployment
+
+### Netlify
+
+Connect the repository to Netlify. The included `netlify.toml` sets the build command to `npm run build`, publishes `build/`, and configures a single-page fallback plus security and cache headers.
+
+### Docker with Nginx
+
+Build and start the production container:
 
 ```bash
-git init
-git add .
-git commit -m "Initial portfolio commit"
-git remote add origin https://github.com/YOUR_USERNAME/nipuna-portfolio.git
-git push -u origin main
+docker build -t nipuna-portfolio .
+docker run --rm -p 8080:80 nipuna-portfolio
 ```
 
-### Step 2 — Deploy on Netlify
+Then open `http://localhost:8080`. The Docker image builds the app in a Node.js stage and serves the static output through Nginx. Its health check requests the local site root.
 
-1. Log in at [netlify.com](https://netlify.com)
-2. Click **"Add new site" → "Import an existing project"**
-3. Connect your GitHub account and select this repository
-4. Netlify auto-detects `netlify.toml` — just click **"Deploy site"**
-5. Your site will be live at `https://your-site-name.netlify.app` 🎉
+## Technology
 
-### Custom Domain (optional)
-
-In Netlify dashboard → **Domain settings** → add your custom domain and configure DNS.
-
----
-
-## 📬 Contact Form
-
-The contact form currently uses `mailto:` to open the user's email client.
-
-For a fully serverless contact form (no backend needed), upgrade to **Netlify Forms**:
-
-1. Add `data-netlify="true"` to the `<form>` element in `App.jsx`
-2. Add a hidden input: `<input type="hidden" name="form-name" value="contact" />`
-3. Netlify automatically captures submissions — view them in your Netlify dashboard.
-
----
-
-## 🏗️ Tech Stack
-
-| Tool | Purpose |
-|------|---------|
-| React 18 | UI framework |
-| Tailwind CSS 3 | Utility-first styling |
-| Lucide React | Icon library |
-| Netlify | Hosting & CI/CD |
-
----
-
-## 📄 License
-
-MIT — feel free to adapt this for your own portfolio.
+- React 18 and Create React App (`react-scripts`)
+- Tailwind CSS 3
+- Lucide React icons
+- Netlify or Nginx for static hosting
