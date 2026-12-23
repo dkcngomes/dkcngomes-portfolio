@@ -265,7 +265,7 @@ const Portfolio = () => {
               <img src="images/new_dp.jpeg" alt="Nipuna Gomes, Tech Lead and full stack developer" className="relative w-full h-full object-cover rounded-[2rem] border border-slate-300 shadow-2xl" />
               <div className="absolute -bottom-5 -left-5 md:-left-8 rounded-2xl border border-slate-300 bg-white/95 px-4 py-3 shadow-xl">
                 <p className="text-xs uppercase tracking-widest text-slate-600">Building with</p>
-                <p className="text-sm font-semibold text-slate-900 mt-1">.NET · NEXT.js · React · AWS · AI</p>
+                <p className="text-sm font-semibold text-slate-900 mt-1">.NET · Python · NEXT.js · React · AWS · AI</p>
               </div>
             </div>
           </div>
