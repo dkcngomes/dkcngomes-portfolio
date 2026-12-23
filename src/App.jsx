@@ -22,7 +22,7 @@ const Portfolio = () => {
       name: "AI Engineering",
       icon: <Layers className="w-6 h-6" />,
       details:
-        "Multi-agent workflows, tool calling, RAG, vector databases, context engineering, prompt engineering",
+        "Python based development on Multi-agent workflows, tool calling, RAG and vector databases, context engineering, prompt engineering",
     },
     {
       name: "Cloud Computing & AWS",
@@ -325,8 +325,7 @@ const Portfolio = () => {
                 </strong>
                 . He is open to remote roles as a{" "}
                 <strong className="text-slate-800">
-                  Tech Lead, Senior Full Stack Developer (.NET + React), or
-                  Solutions Architect
+                  Tech Lead , Senior Full Stack Developer (.NET + NEXT.js + React ) , (Python + AI)  or Forward Deployment Engineer              
                 </strong>
                 .
               </p>
