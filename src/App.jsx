@@ -262,8 +262,8 @@ const Portfolio = () => {
             <div className="hero-photo relative w-64 h-64 md:w-80 md:h-80 lg:w-[22rem] lg:h-[22rem]">
               <div className="absolute -inset-3 rounded-[2rem] border border-indigo-400/20 rotate-6" aria-hidden="true" />
               <div className="absolute -inset-1 rounded-[2rem] bg-gradient-to-br from-indigo-500/50 via-blue-500/10 to-emerald-400/30 blur-sm" aria-hidden="true" />
-              <img src="images/new_dp.jpeg" alt="Nipuna Gomes, Tech Lead and full stack developer" className="relative w-full h-full object-cover rounded-[2rem] border border-slate-300 shadow-2xl" />
-              <div className="absolute -bottom-5 -left-5 md:-left-8 rounded-2xl border border-slate-300 bg-white/95 px-4 py-3 shadow-xl">
+              <img src="images/new_dp_2026.png" alt="Nipuna Gomes, Tech Lead and full stack developer" className="relative w-full h-full object-cover rounded-[2rem] border border-slate-300 shadow-2xl" />
+              <div className="absolute -bottom-16 -left-5 md:-left-8 rounded-2xl border border-slate-300 bg-white/95 px-4 py-3 shadow-xl">
                 <p className="text-xs uppercase tracking-widest text-slate-600">Building with</p>
                 <p className="text-sm font-semibold text-slate-900 mt-1">.NET · Python · NEXT.js · React · AWS · AI</p>
               </div>
