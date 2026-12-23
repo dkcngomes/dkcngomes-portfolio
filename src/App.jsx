@@ -20,6 +20,7 @@ import {
 
 const Portfolio = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [openExperiences, setOpenExperiences] = useState(() => new Set([0, 1]));
   const skills = [
     {
       name: "AI Engineering",
@@ -453,13 +454,25 @@ const Portfolio = () => {
 
             <div className="space-y-4">
               {experience.map((exp, i) => (
-                <details key={`${exp.role}-${exp.period}`} open={i < 2} className="experience-card group rounded-2xl border border-slate-200 bg-indigo-50/70 p-5 md:p-6 hover:border-indigo-500/30 transition-colors">
-                  <summary className="list-none cursor-pointer flex flex-col md:flex-row md:items-start md:justify-between gap-2">
+                <details key={`${exp.role}-${exp.period}`} open={openExperiences.has(i)} className="experience-card group rounded-2xl border border-slate-200 bg-indigo-50/70 p-5 md:p-6 hover:border-indigo-500/30 transition-colors">
+                  <summary
+                    aria-expanded={openExperiences.has(i)}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setOpenExperiences((current) => {
+                        const next = new Set(current);
+                        if (next.has(i)) next.delete(i);
+                        else next.add(i);
+                        return next;
+                      });
+                    }}
+                    className="list-none cursor-pointer flex flex-col md:flex-row md:items-start md:justify-between gap-2"
+                  >
                     <div>
                       <h3 className="text-lg font-bold text-slate-900">{exp.role}</h3>
                       <p className="text-sm text-indigo-700 mt-1">{exp.company}</p>
                     </div>
-                    <span className="text-xs text-slate-600 md:text-right md:pt-1">{exp.period} <span className="text-indigo-700 ml-1">{i < 2 ? "Open" : "View"}</span></span>
+                    <span className="text-xs text-slate-600 md:text-right md:pt-1">{exp.period} <span className="text-indigo-700 ml-1">{openExperiences.has(i) ? "Close" : "View"}</span></span>
                   </summary>
                   <ul className="space-y-2 mt-4 border-t border-slate-200 pt-4">
                     {exp.items.map((item) => (
