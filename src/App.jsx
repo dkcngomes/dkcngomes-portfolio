@@ -636,13 +636,6 @@ const Portfolio = () => {
             </a>
 
             <a
-              href="tel:+94772422777"
-              className="flex items-center justify-center gap-3 text-slate-300 hover:text-indigo-400 transition-colors bg-slate-900 px-6 py-4 rounded-xl border border-slate-800 hover:border-indigo-500/50 group"
-            >
-              <span className="font-medium">+94 77 2422 777</span>
-            </a>
-
-            <a
               href="https://github.com/dkcngomes"
               target="_blank"
               rel="noreferrer"
@@ -665,6 +658,7 @@ const Portfolio = () => {
           Built with React & Tailwind CSS. Available for remote opportunities
           worldwide.
         </p>
+        <p className="text-xs text-slate-600 mt-1">Last updated: December 23, 2026</p>
       </footer>
     </div>
   );
