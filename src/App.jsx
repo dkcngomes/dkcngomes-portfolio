@@ -238,7 +238,7 @@ const Portfolio = () => {
               Nipuna Gomes<span className="text-indigo-700">.</span>
             </h1>
             <p className="text-slate-700 text-lg md:text-xl mb-8 max-w-2xl leading-relaxed">
-              AWS Certified Solutions Architect and results-driven Tech Lead with 15+ years of experience building high-performance fintech and e-commerce platforms with .NET, React, and AWS. I lead engineering teams, modernize legacy systems, and build multi-agent AI business solutions.
+              AWS Certified Solutions Architect and results-driven Tech Lead with 15+ years of experience building high-performance fintech and e-commerce platforms with .NET, NEXT.js, React, and AWS. I lead engineering teams, modernize legacy systems, and build multi-agent AI business solutions.
             </p>
             <div className="flex flex-wrap items-center gap-3 mb-7">
               <a href="#projects" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-colors">
@@ -265,7 +265,7 @@ const Portfolio = () => {
               <img src="images/new_dp.jpeg" alt="Nipuna Gomes, Tech Lead and full stack developer" className="relative w-full h-full object-cover rounded-[2rem] border border-slate-300 shadow-2xl" />
               <div className="absolute -bottom-5 -left-5 md:-left-8 rounded-2xl border border-slate-300 bg-white/95 px-4 py-3 shadow-xl">
                 <p className="text-xs uppercase tracking-widest text-slate-600">Building with</p>
-                <p className="text-sm font-semibold text-slate-900 mt-1">.NET · React · AWS · AI</p>
+                <p className="text-sm font-semibold text-slate-900 mt-1">.NET · NEXT.js · React · AWS · AI</p>
               </div>
             </div>
           </div>
@@ -302,7 +302,7 @@ const Portfolio = () => {
                 <strong className="text-slate-800">Tech Lead</strong> with 15+
                 years of experience architecting and scaling high-performance
                 fintech and e-commerce platforms using{" "}
-                <strong className="text-slate-800">.NET, React, and AWS</strong>
+                <strong className="text-slate-800">.NET, NEXT.js, React, and AWS</strong>
                 . He is an{" "}
                 <strong className="text-slate-800">
                   AWS Certified Solutions Architect
