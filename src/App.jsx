@@ -1,4 +1,4 @@
-import Spotlight from './Spotlight';
+import Spotlight from "./Spotlight";
 import React, { useState, useEffect } from "react";
 import {
   Linkedin,
@@ -22,92 +22,129 @@ import {
 const Portfolio = () => {
   const skills = [
     {
+      name: "AI Engineering",
+      icon: <Layers className="w-6 h-6" />,
+      details:
+        "Multi-agent workflows, tool calling, RAG, vector databases, context engineering, prompt engineering",
+    },
+    {
       name: "Cloud Computing & AWS",
       icon: <Cloud className="w-6 h-6" />,
-      details: "AWS Certified Solutions Architect — EC2, S3, Lambda, VPC, IAM, CloudWatch, Secrets Manager, Terraform",
+      details:
+        "AWS Certified Solutions Architect; EC2, S3, Lambda, VPC, IAM, CloudWatch, Secrets Manager, Terraform",
     },
     {
       name: "DevOps & CI/CD",
       icon: <Server className="w-6 h-6" />,
-      details: "GitHub Actions, GitLab CI/CD, Docker, Jenkins, Automated Pipelines, Infrastructure as Code",
+      details:
+        "Git, GitLab CI/CD, Docker, Jenkins, Terraform, release management, AWS environments",
     },
     {
       name: "Full Stack Development",
       icon: <Code className="w-6 h-6" />,
-      details: "React, Next.js, .NET Core, C#, TypeScript, Node.js, Vite, RESTful APIs, Microservices",
+      details:
+        "C#, JavaScript, TypeScript, SQL, HTML5, CSS3, React, Next.js, Node.js, Vite, Python, .NET Core",
     },
     {
       name: "System Architecture",
       icon: <Layers className="w-6 h-6" />,
-      details: "Event-Driven Architecture, CQRS, Clean Architecture, High-Concurrency Microservices, Legacy Migration",
+      details:
+        "Microservices, RESTful APIs, CQRS, Clean Architecture, high-concurrency systems, legacy modernization",
     },
     {
-      name: "Databases & Storage",
+      name: "Databases",
       icon: <Database className="w-6 h-6" />,
-      details: "MySQL, MS SQL Server, Redis, S3, Performance Optimization, Query Tuning",
+      details: "MySQL, Microsoft SQL Server",
     },
     {
       name: "Team Leadership",
       icon: <Shield className="w-6 h-6" />,
-      details: "Cross-functional Team Leadership, Agile/Scrum, Technical Mentoring, Architecture Decision Records",
+      details:
+        "Team leadership, architecture design, Agile project management, mentoring, conflict resolution",
     },
   ];
 
   const experience = [
     {
       role: "Tech Lead",
-      company: "Autoavans Technology (Sweden)",
+      company: "Autoavans Technology (Sweden-based business operations)",
       period: "July 2025 – Present",
       items: [
         "Led a cross-functional team of 6 engineers building a high-traffic financial transaction platform processing 1M+ daily requests",
-        "Architected monolithic-to-microservices migration on AWS, reducing latency by 40%",
-        "Migrated frontend to Vite achieving 60% faster hot reload speeds",
-        "Built fault-tolerant APIs with Polly (retry/circuit breaker) — 99.9% platform uptime",
+        "Owned release management and architecture provisioning with automated GitLab CI/CD pipelines and targeted AWS environments",
+        "Migrated the frontend build architecture to Vite, improving hot reload speed by 60%",
+        "Built fault-tolerant APIs with Polly retry and circuit-breaker patterns to meet 99.9% uptime SLAs",
+        "Architected a monolith-to-microservices migration on AWS, reducing system latency by 40%",
       ],
     },
     {
       role: "Associate Tech Lead",
-      company: "The Gifted Company (Sweden)",
+      company: "The Gifted Company (Sweden-based business operations)",
       period: "June 2024 – July 2025",
       items: [
-        "Developed production React/Next.js (TypeScript) apps for a high-volume Gift Card Redeem Platform",
-        "Optimized data loading by 30% via Next.js Server-Side Rendering",
-        "Integrated Google Tags with Analytics dashboards for user behavior analysis",
-        "Communicated architectural risks and trade-offs across product and executive teams",
+        "Developed production React and Next.js (TypeScript) applications for a high-volume gift card redemption platform",
+        "Improved data loading times by 30% with Next.js server-side rendering",
+        "Partnered with product managers on technical roadmaps and weekly effort estimates",
+        "Integrated Google Tags and Analytics dashboards to evaluate user behavior",
+        "Balanced feature delivery with technical debt management; communicated system risks and trade-offs to product and executive teams",
       ],
     },
     {
       role: "Associate Tech Lead",
-      company: "Autoavans Technology (Sweden)",
+      company: "Autoavans Technology (Sweden-based business operations)",
       period: "July 2022 – June 2024",
       items: [
-        "Orchestrated legacy jQuery-to-React migration, reducing regression bugs by 40%",
-        "Managed CI/CD deployments via AWS CloudWatch, S3, and Secrets Manager",
-        "Mentored junior engineers on clean code, SOLID principles, and modern JS practices",
+        "Led a legacy jQuery-to-React migration, reducing regression bugs by 40% through automated testing",
+        "Managed end-to-end releases through CI/CD pipelines backed by AWS CloudWatch, S3, and Secrets Manager",
+        "Mentored junior developers on clean code, SOLID design, and modern JavaScript practices",
       ],
     },
     {
       role: "Senior Software Engineer",
-      company: "Mazarin (Sweden)",
-      period: "Sep 2019 – May 2022",
+      company: "Mazarin (Sweden-based business operations)",
+      period: "September 2019 – May 2022",
       items: [
-        "Full-system migration from legacy C# to React + .NET Core stack with automated testing",
-        "Facilitated Agile sprints, task estimation, and feature prioritization",
+        "Migrated legacy C# systems to a React and .NET Core stack, reducing bugs by 40% with automated test coverage",
+        "Facilitated Agile sprints, poker-planning estimates, and feature prioritization",
       ],
     },
     {
-      role: "Software Engineer / Trainee",
-      company: "Mazarin (Sweden)",
-      period: "Sep 2011 – Sep 2019",
+      role: "Software Engineer",
+      company: "Mazarin (Sweden-based business operations)",
+      period: "August 2017 – August 2019",
       items: [
-        "Engineered payment processing for a platform handling $12B+ annual volume (500K+ merchants)",
-        "Built customer management, inventory, and SSO architecture using ASP.NET MVC and C#",
-        "Started as part-time intern while completing BEng at University of Westminster",
+        "Served as an offshore technical consultant for Total Merchant Services (USA)",
+        "Worked with product teams to define engineering specifications and track quarterly delivery milestones",
+      ],
+    },
+    {
+      role: "Associate Software Engineer",
+      company: "Mazarin (Sweden-based business operations)",
+      period: "September 2016 – September 2017",
+      items: [
+        "Built payment processing features for a platform handling $12B+ in annual transaction volume across 500K+ merchants",
+        "Developed customer management, inventory, and corporate SSO systems using ASP.NET MVC and C#",
+      ],
+    },
+    {
+      role: "Trainee Software Engineer",
+      company: "Mazarin (Sweden-based business operations)",
+      period: "September 2011 – September 2016",
+      items: [
+        "Maintained a part-time software internship while completing a full-time bachelor's engineering degree",
+        "Built and verified full-stack web applications with C# .NET and Microsoft SQL Server",
       ],
     },
   ];
-
   const projects = [
+    {
+      name: "AgriVibe v0.3.1",
+      description:
+        "An open-ai backed white labled multi-agentic MCP RAG based farm advisory POC application developed for Sri Lankan farmers.",
+      tags: ["Multi Agentic Workflows", "MCP", "RAG" , "Vector DB" , "Context & Prompt Engineering", "Ai Harness" , "Agent Evaluation"],
+      liveUrl: "https://agrivibe.onrender.com/",
+      repoUrl: "https://github.com/dkcngomes/agrivibe",
+    },
     {
       name: "Frame to Facts (NewsVision AI)",
       description:
@@ -132,14 +169,14 @@ const Portfolio = () => {
       liveUrl: "https://climate-survival.netlify.app/",
       repoUrl: "https://github.com/dkcngomes/ai-climate-survival",
     },
-    {
+/*     {
       name: "Secure Chat Room",
       description:
         'A real-time chat platform with JWT-authenticated public ("General") and private DM rooms, image sharing, and an AI-agent-driven security layer that tracks sessions and emails an IP/GPS transcript on logout. Built with ASP.NET Core, SignalR, and a React + TypeScript frontend.',
       tags: [".NET 9", "SignalR", "React", "TypeScript", "AI Agent"],
       liveUrl: "https://kamare.netlify.app/chat",
       repoUrl: "https://github.com/dkcngomes/full-stack-chat-app",
-    },
+    }, */
     {
       name: "AI Creative Writing Canvas",
       description:
@@ -177,10 +214,16 @@ const Portfolio = () => {
             Nipuna Gomes
           </span>
           <div className="flex gap-6 text-sm font-medium">
-            <a href="#about" className="hover:text-indigo-400 transition-colors">
+            <a
+              href="#about"
+              className="hover:text-indigo-400 transition-colors"
+            >
               About
             </a>
-            <a href="#experience" className="hover:text-indigo-400 transition-colors">
+            <a
+              href="#experience"
+              className="hover:text-indigo-400 transition-colors"
+            >
               Experience
             </a>
             <a
@@ -208,12 +251,27 @@ const Portfolio = () => {
               <span className="text-indigo-500">Tech Lead</span>
             </h1>
             <p className="text-slate-400 text-lg mb-8 max-w-lg leading-relaxed">
-              <strong className="text-slate-200">AWS Certified Solutions Architect</strong> with 15+ years of experience building scalable full-stack applications with <strong className="text-slate-200">.NET, React, and AWS</strong>. Specializing in microservices architecture, DevOps automation, and leading cross-functional engineering teams.
+              <strong className="text-slate-200">
+                AWS Certified Solutions Architect
+              </strong>{" "}
+              and results-driven Tech Lead with 15+ years of experience
+              architecting and scaling high-performance fintech and e-commerce
+              platforms with{" "}
+              <strong className="text-slate-200">.NET, React, and AWS</strong>.
+              He leads cross-functional teams, modernizes legacy monoliths into
+              resilient{" "}
+              <strong className="text-slate-200">microservices, </strong>
+              and develops impactful{" "}
+              <strong className="text-slate-200">
+                multi-agent AI business solutions.
+              </strong>
             </p>
 
             {/* Meta description (hidden, for SEO) */}
             <div className="sr-only" aria-hidden="true">
-              Nipuna C. Gomes — Tech Lead, React Developer, Full Stack Developer, AWS Certified Tech Lead. Based in Colombo, Sri Lanka. Open to remote opportunities.
+              Nipuna C. Gomes — Tech Lead, React Developer, Full Stack
+              Developer, AWS Certified Tech Lead. Based in Colombo, Sri Lanka.
+              Open to remote opportunities.
             </div>
 
             {/* Action Buttons */}
@@ -248,6 +306,16 @@ const Portfolio = () => {
               >
                 <Mail className="w-6 h-6 text-slate-400 group-hover:text-indigo-400 group-hover:scale-110 transition-all" />
               </a>
+
+              <a
+                href="documents/cv_nipuna_c_gomes.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 border border-slate-800 transition-all flex items-center gap-2 group"
+                title="View or download CV"
+              >
+                <span className="font-medium px-2 text-slate-300">View CV</span>
+              </a>
             </div>
           </div>
 
@@ -273,13 +341,44 @@ const Portfolio = () => {
                 <User className="text-indigo-500" /> About Me
               </h2>
               <p className="text-slate-400 leading-relaxed mb-4">
-                <strong className="text-slate-200">Nipuna C. Gomes</strong> is a results-driven <strong className="text-slate-200">Tech Lead</strong> with 15+ years of experience architecting and scaling high-performance fintech and e-commerce platforms using <strong className="text-slate-200">.NET, React, and AWS</strong>. He is an <strong className="text-slate-200">AWS Certified Solutions Architect</strong> with a proven track record of leading cross-functional engineering teams, modernizing monolithic legacy applications into resilient microservices architectures, and managing platforms processing over 1M+ daily requests.
+                <strong className="text-slate-200">Nipuna C. Gomes</strong> is a
+                results-driven{" "}
+                <strong className="text-slate-200">Tech Lead</strong> with 10+
+                years of experience architecting and scaling high-performance
+                fintech and e-commerce platforms using{" "}
+                <strong className="text-slate-200">.NET, React, and AWS</strong>
+                . He is an{" "}
+                <strong className="text-slate-200">
+                  AWS Certified Solutions Architect
+                </strong>
+                with a proven track record of leading cross-functional
+                engineering teams, modernizing monolithic legacy applications
+                into resilient microservices architectures, and managing
+                platforms processing over 1M+ daily requests.
               </p>
               <p className="text-slate-400 leading-relaxed mb-4">
-                Based in <strong className="text-slate-200">Colombo, Sri Lanka</strong>, Nipuna holds a <strong className="text-slate-200">BEng (Hons) in Software Engineering</strong> from the <strong className="text-slate-200">University of Westminster, UK</strong>. He is open to remote roles as a <strong className="text-slate-200">Tech Lead, Senior Full Stack Developer (.NET + React), or Solutions Architect</strong>.
+                Based in{" "}
+                <strong className="text-slate-200">Colombo, Sri Lanka</strong>,
+                Nipuna holds a{" "}
+                <strong className="text-slate-200">
+                  BEng (Hons) in Software Engineering
+                </strong>{" "}
+                from the{" "}
+                <strong className="text-slate-200">
+                  University of Westminster, UK
+                </strong>
+                . He is open to remote roles as a{" "}
+                <strong className="text-slate-200">
+                  Tech Lead, Senior Full Stack Developer (.NET + React), or
+                  Solutions Architect
+                </strong>
+                .
               </p>
               <p className="text-slate-400 leading-relaxed mb-6">
-                Key strengths: Team Leadership, Architecture Design, Performance Optimization, Agile Project Management, Technical Mentoring, Conflict Resolution. Languages: English (Fluent), Sinhala (Native).
+                Key strengths: Team Leadership, Architecture Design, Performance
+                Optimization, Agile Project Management, Technical Mentoring,
+                Conflict Resolution. Languages: English (Fluent), Sinhala
+                (Native).
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -308,7 +407,8 @@ const Portfolio = () => {
             <Briefcase className="text-indigo-500" /> Experience
           </h2>
           <p className="text-slate-400 mb-10 max-w-2xl leading-relaxed">
-            15+ years of professional software engineering experience — from trainee to Tech Lead — working with Swedish enterprise teams.
+            15+ years of professional software engineering experience — from
+            trainee to Tech Lead — working with Swedish enterprise teams.
           </p>
 
           <div className="space-y-8">
@@ -320,14 +420,25 @@ const Portfolio = () => {
                 )}
                 <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-indigo-500/30 transition-colors">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 mb-3">
-                    <h3 className="text-lg font-bold text-slate-100">{exp.role}</h3>
-                    <span className="text-indigo-400 text-sm font-medium">{exp.company}</span>
-                    <span className="text-slate-500 text-xs sm:ml-auto">{exp.period}</span>
+                    <h3 className="text-lg font-bold text-slate-100">
+                      {exp.role}
+                    </h3>
+                    <span className="text-indigo-400 text-sm font-medium">
+                      {exp.company}
+                    </span>
+                    <span className="text-slate-500 text-xs sm:ml-auto">
+                      {exp.period}
+                    </span>
                   </div>
                   <ul className="space-y-2">
                     {exp.items.map((item, j) => (
-                      <li key={j} className="text-slate-400 text-sm leading-relaxed flex gap-2">
-                        <span className="text-indigo-500 mt-1 flex-shrink-0">▸</span>
+                      <li
+                        key={j}
+                        className="text-slate-400 text-sm leading-relaxed flex gap-2"
+                      >
+                        <span className="text-indigo-500 mt-1 flex-shrink-0">
+                          ▸
+                        </span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -345,7 +456,7 @@ const Portfolio = () => {
           <div className="flex flex-col md:flex-row gap-12">
             <div className="flex-1">
               <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Code className="text-indigo-500" /> Projects
+                <Code className="text-indigo-500" /> Personal Projects
               </h2>
               <p className="text-slate-400 mb-10 max-w-2xl leading-relaxed">
                 A selection of things I've built — from AI-powered tools to
@@ -459,15 +570,28 @@ const Portfolio = () => {
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
-              <h3 className="text-lg font-bold text-slate-100 mb-2">🎓 Education</h3>
-              <p className="text-indigo-400 font-medium">BEng (Hons) in Software Engineering</p>
-              <p className="text-slate-400 text-sm mb-1">University of Westminster, United Kingdom</p>
-              <p className="text-slate-500 text-xs">Second Class Honours — First Division</p>
+              <h3 className="text-lg font-bold text-slate-100 mb-2">
+                Education
+              </h3>
+              <p className="text-indigo-400 font-medium">
+                BEng (Hons) in Software Engineering
+              </p>
+              <p className="text-slate-400 text-sm mb-1">
+                University of Westminster, United Kingdom
+              </p>
+              <p className="text-slate-500 text-xs">
+                September 2010 – September 2015 · Second Class Honours: First
+                Division
+              </p>
             </div>
 
             <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
-              <h3 className="text-lg font-bold text-slate-100 mb-2">🏅 Certifications</h3>
-              <p className="text-amber-400 font-medium">AWS Certified Solutions Architect – Associate</p>
+              <h3 className="text-lg font-bold text-slate-100 mb-2">
+                Certifications
+              </h3>
+              <p className="text-amber-400 font-medium">
+                AWS Certified Solutions Architect – Associate
+              </p>
               <p className="text-slate-400 text-sm mb-1">SAA-C03</p>
               <a
                 href="https://www.credly.com/badges/01da665b-bcfd-49d1-afc7-421f91ba30cc"
@@ -487,12 +611,13 @@ const Portfolio = () => {
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-4xl font-bold mb-2">Let's Work Together</h2>
           <p className="text-slate-400 mb-8">
-            <MapPin className="inline w-4 h-4 text-indigo-400" /> Colombo, Sri Lanka · Open to Remote
+            <MapPin className="inline w-4 h-4 text-indigo-400" /> Colombo, Sri
+            Lanka (UTC+5:30) · Open to Remote
           </p>
 
           {/* Direct Contact Links */}
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-10">
-             <a
+            <a
               href="https://www.linkedin.com/in/nipuna-gomes/"
               target="_blank"
               rel="noreferrer"
@@ -511,6 +636,13 @@ const Portfolio = () => {
             </a>
 
             <a
+              href="tel:+94772422777"
+              className="flex items-center justify-center gap-3 text-slate-300 hover:text-indigo-400 transition-colors bg-slate-900 px-6 py-4 rounded-xl border border-slate-800 hover:border-indigo-500/50 group"
+            >
+              <span className="font-medium">+94 77 2422 777</span>
+            </a>
+
+            <a
               href="https://github.com/dkcngomes"
               target="_blank"
               rel="noreferrer"
@@ -526,10 +658,12 @@ const Portfolio = () => {
       {/* Footer */}
       <footer className="py-10 border-t border-slate-900 text-center text-slate-500 text-sm">
         <p className="mb-1">
-          © {new Date().getFullYear()} Nipuna C. Gomes. AWS Certified Tech Lead · React & .NET Full Stack Developer · Colombo, Sri Lanka
+          © {new Date().getFullYear()} Nipuna C. Gomes. AWS Certified Tech Lead
+          · React & .NET Full Stack Developer · Colombo, Sri Lanka
         </p>
         <p className="text-xs text-slate-600">
-          Built with React & Tailwind CSS. Available for remote opportunities worldwide.
+          Built with React & Tailwind CSS. Available for remote opportunities
+          worldwide.
         </p>
       </footer>
     </div>
