@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0a0f1e;
-  --bg-secondary: #0f172a;
-  --accent: #818cf8;
-  --gold: #fbbf24;
-  --text-primary: #f1f5f9;
-  --text-muted: #94a3b8;
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --accent: #4f46e5;
+  --gold: #b45309;
+  --text-primary: #172033;
+  --text-muted: #64748b;
 }
 
 * {
@@ -34,10 +34,10 @@ body {
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0f1e;
+  background: #f8fafc;
 }
 ::-webkit-scrollbar-thumb {
-  background: #818cf8;
+  background: #6366f1;
   border-radius: 2px;
 }
 
@@ -60,7 +60,7 @@ body {
   background: radial-gradient(ellipse at 20% 50%, rgba(129, 140, 248, 0.07) 0%, transparent 60%),
     radial-gradient(ellipse at 80% 20%, rgba(129, 140, 248, 0.04) 0%, transparent 50%),
     radial-gradient(ellipse at 60% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
-    #0a0f1e;
+    #f8fafc;
 }
 
 /* Section reveal animation */
@@ -84,7 +84,7 @@ body {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background: linear-gradient(135deg, #818cf8, #6366f1, transparent, transparent);
+  background: linear-gradient(135deg, #6366f1, #4f46e5, transparent, transparent);
   z-index: -1;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -99,24 +99,24 @@ body {
   align-items: center;
   padding: 4px 14px;
   border-radius: 9999px;
-  border: 1px solid rgba(129, 140, 248, 0.25);
-  background: rgba(129, 140, 248, 0.06);
-  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.24);
+  background: #eef2ff;
+  color: #4338ca;
   font-size: 0.78rem;
   font-family: "JetBrains Mono", monospace;
   letter-spacing: 0.02em;
   transition: all 0.2s ease;
 }
 .skill-pill:hover {
-  background: rgba(129, 140, 248, 0.15);
-  border-color: rgba(129, 140, 248, 0.5);
-  color: #c7d2fe;
+  background: #e0e7ff;
+  border-color: rgba(79, 70, 229, 0.45);
+  color: #3730a3;
 }
 
 /* Navigation */
 .nav-link {
   position: relative;
-  color: #94a3b8;
+  color: #475569;
   font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -129,11 +129,11 @@ body {
   left: 0;
   width: 0;
   height: 1px;
-  background: #818cf8;
+  background: #4f46e5;
   transition: width 0.3s ease;
 }
 .nav-link:hover {
-  color: #f1f5f9;
+  color: #172033;
 }
 .nav-link:hover::after {
   width: 100%;
@@ -152,8 +152,8 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #818cf8;
-  box-shadow: 0 0 12px rgba(129, 140, 248, 0.6);
+  background: #4f46e5;
+  box-shadow: 0 0 12px rgba(79, 70, 229, 0.25);
 }
 .timeline-item::after {
   content: "";
@@ -162,7 +162,7 @@ body {
   top: 20px;
   width: 1px;
   height: calc(100% + 1.5rem);
-  background: linear-gradient(to bottom, rgba(129, 140, 248, 0.4), transparent);
+  background: linear-gradient(to bottom, rgba(79, 70, 229, 0.35), transparent);
 }
 .timeline-item:last-child::after {
   display: none;
@@ -171,29 +171,29 @@ body {
 /* Form inputs */
 .form-input {
   width: 100%;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(129, 140, 248, 0.15);
+  background: #ffffff;
+  border: 1px solid rgba(99, 102, 241, 0.2);
   border-radius: 8px;
   padding: 0.85rem 1rem;
-  color: #f1f5f9;
+  color: #172033;
   font-family: "DM Sans", sans-serif;
   font-size: 0.9rem;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .form-input::placeholder {
-  color: #475569;
+  color: #64748b;
 }
 .form-input:focus {
-  border-color: rgba(129, 140, 248, 0.5);
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.08);
+  border-color: rgba(79, 70, 229, 0.55);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
 /* Decorative line */
 .deco-line {
   width: 48px;
   height: 2px;
-  background: linear-gradient(to right, #818cf8, transparent);
+  background: linear-gradient(to right, #4f46e5, transparent);
 }
 
 /* Star decoration */
@@ -201,7 +201,7 @@ body {
   position: absolute;
   width: 2px;
   height: 2px;
-  background: white;
+  background: #6366f1;
   border-radius: 50%;
 }
 
@@ -217,8 +217,9 @@ body {
 /* Editorial portfolio layout */
 .hero-section {
   background:
-    radial-gradient(ellipse at 78% 28%, rgba(99, 102, 241, 0.13), transparent 34%),
-    radial-gradient(ellipse at 12% 5%, rgba(14, 165, 233, 0.06), transparent 36%);
+    radial-gradient(ellipse at 78% 28%, rgba(99, 102, 241, 0.09), transparent 34%),
+    radial-gradient(ellipse at 12% 5%, rgba(14, 165, 233, 0.07), transparent 36%),
+    #f8fafc;
 }
 
 .project-card {
