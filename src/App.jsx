@@ -74,7 +74,7 @@ const Portfolio = () => {
         "Owned release management and architecture provisioning with automated GitLab CI/CD pipelines and targeted AWS environments",
         "Migrated the frontend build architecture to Vite, improving hot reload speed by 60%",
         "Built fault-tolerant APIs with Polly retry and circuit-breaker patterns to meet 99.9% uptime SLAs",
-        "Architected a monolith-to-microservices migration on AWS, reducing system latency by 40%",
+        "Architected a monolith-to-microservices migration on AWS, reducing system latency by 10%",
       ],
     },
     {
@@ -94,7 +94,7 @@ const Portfolio = () => {
       company: "Autoavans Technology (Sweden)",
       period: "July 2022 – June 2024",
       items: [
-        "Led a legacy jQuery-to-React migration, reducing regression bugs by 40% through automated testing",
+        "Led a legacy jQuery-to-React migration, reducing regression bugs by 10% through automated testing",
         "Managed end-to-end releases through CI/CD pipelines backed by AWS CloudWatch, S3, and Secrets Manager",
         "Mentored junior developers on clean code, SOLID design, and modern JavaScript practices",
       ],
@@ -104,7 +104,7 @@ const Portfolio = () => {
       company: "Mazarin (Sweden)",
       period: "September 2019 – May 2022",
       items: [
-        "Migrated legacy C# systems to a React and .NET Core stack, reducing bugs by 40% with automated test coverage",
+        "Migrated legacy C# systems to a React and .NET Core stack, reducing bugs by 10% with automated test coverage",
         "Facilitated Agile sprints, poker-planning estimates, and feature prioritization",
       ],
     },
@@ -313,7 +313,7 @@ const Portfolio = () => {
           {[
             ["15+", "years in software"],
             ["1M+", "daily requests"],
-            ["40%", "latency reduction"],
+            ["10%", "latency reduction"],
             ["6", "engineers led"],
           ].map(([value, label]) => (
             <div key={label} className="px-4 py-6 md:px-8 md:py-8">
