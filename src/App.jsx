@@ -22,7 +22,7 @@ const Portfolio = () => {
       name: "AI Engineering",
       icon: <Layers className="w-6 h-6" />,
       details:
-        "Multi-agent workflows, tool calling, RAG, vector databases, context engineering, prompt engineering",
+        "Python based development on Multi-agent workflows, tool calling, RAG and vector databases, context engineering, prompt engineering",
     },
     {
       name: "Cloud Computing & AWS",
@@ -265,7 +265,7 @@ const Portfolio = () => {
               <img src="images/new_dp.jpeg" alt="Nipuna Gomes, Tech Lead and full stack developer" className="relative w-full h-full object-cover rounded-[2rem] border border-slate-300 shadow-2xl" />
               <div className="absolute -bottom-5 -left-5 md:-left-8 rounded-2xl border border-slate-300 bg-white/95 px-4 py-3 shadow-xl">
                 <p className="text-xs uppercase tracking-widest text-slate-600">Building with</p>
-                <p className="text-sm font-semibold text-slate-900 mt-1">.NET · NEXT.js · React · AWS · AI</p>
+                <p className="text-sm font-semibold text-slate-900 mt-1">.NET · Python · NEXT.js · React · AWS · AI</p>
               </div>
             </div>
           </div>
@@ -325,8 +325,7 @@ const Portfolio = () => {
                 </strong>
                 . He is open to remote roles as a{" "}
                 <strong className="text-slate-800">
-                  Tech Lead, Senior Full Stack Developer (.NET + React), or
-                  Solutions Architect
+                  Tech Lead , Senior Full Stack Developer (.NET + NEXT.js + React ) , (Python + AI)  or Forward Deployment Engineer              
                 </strong>
                 .
               </p>
