@@ -1,5 +1,5 @@
 import Spotlight from "./Spotlight";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import {
   Linkedin,
   Code,
@@ -9,9 +9,6 @@ import {
   Award,
   Github,
   ExternalLink,
-  Briefcase,
-  ChevronLeft,
-  ChevronRight,
   MapPin,
   Mail,
   Shield,
@@ -140,7 +137,7 @@ const Portfolio = () => {
     {
       name: "AgriVibe v0.3.1",
       description:
-        "An open-ai backed white labled multi-agentic MCP RAG based farm advisory POC application developed for Sri Lankan farmers.",
+        "An OpenAI-powered, multi-agent farm advisory proof of concept for Sri Lankan farmers. It combines MCP tools, retrieval-augmented generation, and a vector database to provide context-aware guidance.",
       tags: ["Multi Agentic Workflows", "MCP", "RAG" , "Vector DB" , "Context & Prompt Engineering", "Ai Harness" , "Agent Evaluation"],
       liveUrl: "https://agrivibe.onrender.com/",
       repoUrl: "https://github.com/dkcngomes/agrivibe",
@@ -188,22 +185,6 @@ const Portfolio = () => {
     },
   ];
 
-  // --- Projects carousel state ---
-  const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  const goTo = (index) =>
-    setCurrent((index + projects.length) % projects.length);
-  const next = () => goTo(current + 1);
-  const prev = () => goTo(current - 1);
-
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(next, 5000);
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paused, current]);
-
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-blue-500/30">
       {/* Navigation */}
@@ -213,7 +194,7 @@ const Portfolio = () => {
           <span className="text-xl font-bold bg-gradient-to-r from-indigo-400 to-indigo-600 bg-clip-text text-transparent">
             Nipuna Gomes
           </span>
-          <div className="flex gap-6 text-sm font-medium">
+          <div className="flex items-center gap-3 md:gap-6 text-xs md:text-sm font-medium">
             <a
               href="#about"
               className="hover:text-indigo-400 transition-colors"
@@ -233,8 +214,14 @@ const Portfolio = () => {
               Projects
             </a>
             <a
+              href="#education"
+              className="hidden sm:inline hover:text-indigo-400 transition-colors"
+            >
+              Credentials
+            </a>
+            <a
               href="#contact"
-              className="hover:text-indigo-400 transition-colors text-indigo-400"
+              className="rounded-lg bg-indigo-500/10 px-3 py-2 text-indigo-300 hover:bg-indigo-500/20 transition-colors"
             >
               Contact
             </a>
@@ -242,96 +229,65 @@ const Portfolio = () => {
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      {/* Editorial Hero */}
+      <section className="hero-section pt-28 md:pt-36 pb-14 md:pb-20 px-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-20 items-center">
           <div className="order-2 md:order-1">
-            <h1 className="text-5xl md:text-7xl font-extrabold mb-6">
-              Nipuna Gomes — <br />
-              <span className="text-indigo-500">Tech Lead</span>
+            <p className="text-xs uppercase tracking-[0.28em] text-indigo-400 mb-5">Tech Lead · Full Stack · AI Engineering</p>
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+              Nipuna Gomes<span className="text-indigo-400">.</span>
             </h1>
-            <p className="text-slate-400 text-lg mb-8 max-w-lg leading-relaxed">
-              <strong className="text-slate-200">
-                AWS Certified Solutions Architect
-              </strong>{" "}
-              and results-driven Tech Lead with 15+ years of experience
-              architecting and scaling high-performance fintech and e-commerce
-              platforms with{" "}
-              <strong className="text-slate-200">.NET, React, and AWS</strong>.
-              He leads cross-functional teams, modernizes legacy monoliths into
-              resilient{" "}
-              <strong className="text-slate-200">microservices, </strong>
-              and develops impactful{" "}
-              <strong className="text-slate-200">
-                multi-agent AI business solutions.
-              </strong>
+            <p className="text-slate-300 text-lg md:text-xl mb-8 max-w-2xl leading-relaxed">
+              AWS Certified Solutions Architect and results-driven Tech Lead with 15+ years of experience building high-performance fintech and e-commerce platforms with .NET, React, and AWS. I lead engineering teams, modernize legacy systems, and build multi-agent AI business solutions.
             </p>
-
-            {/* Meta description (hidden, for SEO) */}
-            <div className="sr-only" aria-hidden="true">
-              Nipuna C. Gomes — Tech Lead, React Developer, Full Stack
-              Developer, AWS Certified Tech Lead. Based in Colombo, Sri Lanka.
-              Open to remote opportunities.
+            <div className="flex flex-wrap items-center gap-3 mb-7">
+              <a href="#projects" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-500 text-white font-semibold hover:bg-indigo-400 transition-colors">
+                Explore projects <ExternalLink className="w-4 h-4" />
+              </a>
+              <a href="documents/cv_nipuna_c_gomes.pdf" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-200 font-semibold hover:border-indigo-400/60 transition-colors">
+                View CV
+              </a>
+              <a href="#contact" className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-slate-400 hover:text-white transition-colors">
+                Get in touch
+              </a>
             </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="https://www.linkedin.com/in/nipuna-gomes/"
-                target="_blank"
-                rel="noreferrer"
-                className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 border border-slate-800 transition-all flex items-center justify-center group"
-                title="LinkedIn Profile"
-              >
-                <Linkedin className="w-6 h-6 text-indigo-400 group-hover:scale-110 transition-transform" />
-              </a>
-
-              <a
-                href="https://www.credly.com/badges/01da665b-bcfd-49d1-afc7-421f91ba30cc"
-                target="_blank"
-                rel="noreferrer"
-                className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 border border-slate-800 transition-all flex items-center gap-2 group"
-                title="View Credly Badge"
-              >
-                <Award className="w-6 h-6 text-amber-400 group-hover:scale-110 transition-transform" />
-                <span className="font-medium pr-2 text-slate-300 group-hover:text-amber-400 transition-colors">
-                  AWS Certified
-                </span>
-              </a>
-
-              <a
-                href="mailto:dkcnipunagomes@gmail.com"
-                className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 border border-slate-800 transition-all flex items-center justify-center group"
-                title="Email"
-              >
-                <Mail className="w-6 h-6 text-slate-400 group-hover:text-indigo-400 group-hover:scale-110 transition-all" />
-              </a>
-
-              <a
-                href="documents/cv_nipuna_c_gomes.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="p-3 bg-slate-900 rounded-xl hover:bg-slate-800 border border-slate-800 transition-all flex items-center gap-2 group"
-                title="View or download CV"
-              >
-                <span className="font-medium px-2 text-slate-300">View CV</span>
-              </a>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
+              <span className="inline-flex items-center gap-2"><MapPin className="w-4 h-4 text-indigo-400" /> Colombo, Sri Lanka</span>
+              <span className="w-1 h-1 rounded-full bg-slate-700" aria-hidden="true" />
+              <span>Open to remote opportunities</span>
             </div>
           </div>
 
-          <div className="order-1 md:order-2 flex justify-center">
-            <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-emerald-600 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-              <img
-                src="images/new_dp.jpeg"
-                alt="Nipuna Gomes — AWS Certified Tech Lead and React & .NET Full Stack Developer"
-                className="relative w-84 h-74 md:w-80 md:h-80 object-cover rounded-full border-4 border-slate-900 shadow-2xl"
-              />
+          <div className="order-1 md:order-2 flex justify-center md:justify-end">
+            <div className="hero-photo relative w-64 h-64 md:w-80 md:h-80 lg:w-[22rem] lg:h-[22rem]">
+              <div className="absolute -inset-3 rounded-[2rem] border border-indigo-400/20 rotate-6" aria-hidden="true" />
+              <div className="absolute -inset-1 rounded-[2rem] bg-gradient-to-br from-indigo-500/50 via-blue-500/10 to-emerald-400/30 blur-sm" aria-hidden="true" />
+              <img src="images/new_dp.jpeg" alt="Nipuna Gomes, Tech Lead and full stack developer" className="relative w-full h-full object-cover rounded-[2rem] border border-slate-700 shadow-2xl" />
+              <div className="absolute -bottom-5 -left-5 md:-left-8 rounded-2xl border border-slate-700 bg-slate-900/95 px-4 py-3 shadow-xl">
+                <p className="text-xs uppercase tracking-widest text-slate-500">Building with</p>
+                <p className="text-sm font-semibold text-slate-100 mt-1">.NET · React · AWS · AI</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Career proof points */}
+      <section className="px-6 pb-16 md:pb-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 border-y border-slate-800/80 divide-x divide-slate-800/80">
+          {[
+            ["15+", "years in software"],
+            ["1M+", "daily requests"],
+            ["40%", "latency reduction"],
+            ["6", "engineers led"],
+          ].map(([value, label]) => (
+            <div key={label} className="px-4 py-6 md:px-8 md:py-8">
+              <p className="text-3xl md:text-4xl font-bold tracking-tight text-slate-100">{value}</p>
+              <p className="text-xs md:text-sm text-slate-500 mt-2">{label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
       {/* About & Skills Section — CV-targeted */}
       <section id="about" className="py-20 bg-slate-900/50">
         <div className="max-w-6xl mx-auto px-6">
@@ -343,7 +299,7 @@ const Portfolio = () => {
               <p className="text-slate-400 leading-relaxed mb-4">
                 <strong className="text-slate-200">Nipuna C. Gomes</strong> is a
                 results-driven{" "}
-                <strong className="text-slate-200">Tech Lead</strong> with 10+
+                <strong className="text-slate-200">Tech Lead</strong> with 15+
                 years of experience architecting and scaling high-performance
                 fintech and e-commerce platforms using{" "}
                 <strong className="text-slate-200">.NET, React, and AWS</strong>
@@ -400,167 +356,91 @@ const Portfolio = () => {
         </div>
       </section>
 
-      {/* Experience Section — Full CV Timeline */}
-      <section id="experience" className="py-20">
+      {/* Featured Projects */}
+      <section id="projects" className="py-24 bg-slate-900/45 scroll-mt-20">
         <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl font-bold mb-3 flex items-center gap-3">
-            <Briefcase className="text-indigo-500" /> Experience
-          </h2>
-          <p className="text-slate-400 mb-10 max-w-2xl leading-relaxed">
-            15+ years of professional software engineering experience — from
-            trainee to Tech Lead — working with Swedish enterprise teams.
-          </p>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-12">
+            <div>
+              <p className="text-xs uppercase tracking-[0.25em] text-indigo-400 mb-3">Selected work</p>
+              <h2 className="text-3xl md:text-4xl font-bold">Projects with a purpose</h2>
+            </div>
+            <p className="text-slate-400 max-w-xl leading-relaxed">
+              A mix of AI experiments and practical tools, built across web, cloud, and data systems.
+            </p>
+          </div>
 
-          <div className="space-y-8">
-            {experience.map((exp, i) => (
-              <div key={i} className="timeline-item pl-8 relative">
-                <div className="absolute left-0 top-2 w-3 h-3 rounded-full bg-indigo-500 shadow-lg shadow-indigo-500/50" />
-                {i < experience.length - 1 && (
-                  <div className="absolute left-[5px] top-5 w-[2px] bottom-0 bg-gradient-to-b from-indigo-500/40 to-transparent" />
-                )}
-                <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-indigo-500/30 transition-colors">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 mb-3">
-                    <h3 className="text-lg font-bold text-slate-100">
-                      {exp.role}
-                    </h3>
-                    <span className="text-indigo-400 text-sm font-medium">
-                      {exp.company}
-                    </span>
-                    <span className="text-slate-500 text-xs sm:ml-auto">
-                      {exp.period}
-                    </span>
-                  </div>
-                  <ul className="space-y-2">
-                    {exp.items.map((item, j) => (
-                      <li
-                        key={j}
-                        className="text-slate-400 text-sm leading-relaxed flex gap-2"
-                      >
-                        <span className="text-indigo-500 mt-1 flex-shrink-0">
-                          ▸
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {projects.map((project, i) => (
+              <article
+                key={project.name}
+                className={`project-card group flex flex-col min-h-[330px] p-6 rounded-2xl border border-slate-800 bg-slate-950/80 hover:border-indigo-500/50 transition-all duration-300 ${i === 0 ? "sm:col-span-2 lg:col-span-2" : ""}`}
+              >
+                <div className="flex items-center justify-between mb-8">
+                  <span className="text-xs font-mono tracking-widest text-slate-600">PROJECT {String(i + 1).padStart(2, "0")}</span>
+                  <span className="w-10 h-10 rounded-xl grid place-items-center bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-500/20 transition-colors">
+                    <Code className="w-5 h-5" />
+                  </span>
                 </div>
-              </div>
+                <h3 className="text-xl md:text-2xl font-bold text-slate-100 group-hover:text-indigo-300 transition-colors mb-3">{project.name}</h3>
+                <p className="text-sm text-slate-400 leading-relaxed mb-6 flex-1">{project.description}</p>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.tags.map((tag) => <span key={tag} className="skill-pill">{tag}</span>)}
+                </div>
+                <div className="flex items-center gap-5 pt-4 border-t border-slate-800/80">
+                  <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+                    View project <ExternalLink className="w-4 h-4" />
+                  </a>
+                  {project.repoUrl && (
+                    <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors">
+                      <Github className="w-4 h-4" /> Source
+                    </a>
+                  )}
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Projects Section */}
-      <section id="projects" className="py-20 bg-slate-900/50">
+      {/* Career Timeline */}
+      <section id="experience" className="py-24 scroll-mt-20">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row gap-12">
-            <div className="flex-1">
-              <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Code className="text-indigo-500" /> Personal Projects
-              </h2>
-              <p className="text-slate-400 mb-10 max-w-2xl leading-relaxed">
-                A selection of things I've built — from AI-powered tools to
-                real-time platforms and climate-resilience apps.
+          <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <p className="text-xs uppercase tracking-[0.25em] text-indigo-400 mb-3">Career journey</p>
+              <h2 className="text-3xl md:text-4xl font-bold mb-5">Experience</h2>
+              <p className="text-slate-400 leading-relaxed mb-7">
+                15+ years of building software and growing into technical leadership across fintech and e-commerce teams.
               </p>
+              <a href="documents/cv_nipuna_c_gomes.pdf" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+                Full career history <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
 
-              {/* Carousel */}
-              <div
-                className="relative max-w-3xl mx-auto"
-                onMouseEnter={() => setPaused(true)}
-                onMouseLeave={() => setPaused(false)}
-              >
-                {/* Slide counter */}
-                <div className="text-xs text-slate-500 mb-4 text-center font-mono">
-                  {current + 1} / {projects.length}
-                </div>
-
-                <div className="overflow-hidden rounded-2xl">
-                  <div
-                    className="flex transition-transform duration-500 ease-in-out"
-                    style={{ transform: `translateX(-${current * 100}%)` }}
-                  >
-                    {projects.map((project, i) => (
-                      <div
-                        key={i}
-                        className="w-full flex-shrink-0 group flex flex-col p-6 md:p-8 bg-slate-950 border border-slate-800 hover:border-indigo-500/50 transition-colors duration-300 min-h-[300px]"
-                      >
-                        <h3 className="text-xl font-bold mb-3 text-slate-100 group-hover:text-indigo-400 transition-colors">
-                          {project.name}
-                        </h3>
-                        <p className="text-sm text-slate-400 leading-relaxed mb-5 flex-1">
-                          {project.description}
-                        </p>
-
-                        <div className="flex flex-wrap gap-2 mb-5">
-                          {project.tags.map((tag, t) => (
-                            <span key={t} className="skill-pill">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex items-center gap-4 mt-auto">
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="flex items-center gap-2 text-sm font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
-                          >
-                            <ExternalLink className="w-4 h-4" /> Live
-                          </a>
-                          {project.repoUrl && (
-                            <a
-                              href={project.repoUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors"
-                            >
-                              <Github className="w-4 h-4" /> Code
-                            </a>
-                          )}
-                        </div>
-                      </div>
+            <div className="space-y-4">
+              {experience.map((exp, i) => (
+                <details key={`${exp.role}-${exp.period}`} open={i < 2} className="experience-card group rounded-2xl border border-slate-800 bg-slate-900/50 p-5 md:p-6 hover:border-indigo-500/30 transition-colors">
+                  <summary className="list-none cursor-pointer flex flex-col md:flex-row md:items-start md:justify-between gap-2">
+                    <div>
+                      <h3 className="text-lg font-bold text-slate-100">{exp.role}</h3>
+                      <p className="text-sm text-indigo-400 mt-1">{exp.company}</p>
+                    </div>
+                    <span className="text-xs text-slate-500 md:text-right md:pt-1">{exp.period} <span className="text-indigo-400 ml-1">{i < 2 ? "Open" : "View"}</span></span>
+                  </summary>
+                  <ul className="space-y-2 mt-4 border-t border-slate-800/70 pt-4">
+                    {exp.items.map((item) => (
+                      <li key={item} className="flex gap-3 text-sm text-slate-400 leading-relaxed">
+                        <span className="text-indigo-400 mt-0.5" aria-hidden="true">&rarr;</span>
+                        <span>{item}</span>
+                      </li>
                     ))}
-                  </div>
-                </div>
-
-                {/* Prev / Next arrows */}
-                <button
-                  onClick={prev}
-                  aria-label="Previous project"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 -ml-4 md:-ml-6 p-2 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:text-indigo-400 hover:border-indigo-500/50 transition-colors z-10"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={next}
-                  aria-label="Next project"
-                  className="absolute right-0 top-1/2 -translate-y-1/2 -mr-4 md:-mr-6 p-2 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:text-indigo-400 hover:border-indigo-500/50 transition-colors z-10"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-
-                {/* Dots */}
-                <div className="flex justify-center gap-2 mt-6">
-                  {projects.map((project, i) => (
-                    <button
-                      key={i}
-                      onClick={() => goTo(i)}
-                      aria-label={`Go to project ${i + 1}: ${project.name}`}
-                      className={`h-2 rounded-full transition-all duration-300 ${
-                        i === current
-                          ? "w-8 bg-indigo-500"
-                          : "w-2 bg-slate-700 hover:bg-slate-500"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
+                  </ul>
+                </details>
+              ))}
             </div>
           </div>
         </div>
       </section>
-
       {/* Education & Certifications */}
       <section id="education" className="py-20">
         <div className="max-w-6xl mx-auto px-6">
