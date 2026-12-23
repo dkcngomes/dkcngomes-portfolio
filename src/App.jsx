@@ -1,5 +1,5 @@
 import Spotlight from "./Spotlight";
-import React from "react";
+import React, { useState } from "react";
 import {
   Linkedin,
   Code,
@@ -14,9 +14,12 @@ import {
   Shield,
   Database,
   Layers,
+  Menu,
+  X,
 } from "lucide-react";
 
 const Portfolio = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const skills = [
     {
       name: "AI Engineering",
@@ -64,7 +67,7 @@ const Portfolio = () => {
   const experience = [
     {
       role: "Tech Lead",
-      company: "Autoavans Technology (Sweden-based business operations)",
+      company: "Autoavans Technology (Sweden)",
       period: "July 2025 – Present",
       items: [
         "Led a cross-functional team of 6 engineers building a high-traffic financial transaction platform processing 1M+ daily requests",
@@ -76,7 +79,7 @@ const Portfolio = () => {
     },
     {
       role: "Associate Tech Lead",
-      company: "The Gifted Company (Sweden-based business operations)",
+      company: "The Gifted Company (Sweden)",
       period: "June 2024 – July 2025",
       items: [
         "Developed production React and Next.js (TypeScript) applications for a high-volume gift card redemption platform",
@@ -88,7 +91,7 @@ const Portfolio = () => {
     },
     {
       role: "Associate Tech Lead",
-      company: "Autoavans Technology (Sweden-based business operations)",
+      company: "Autoavans Technology (Sweden)",
       period: "July 2022 – June 2024",
       items: [
         "Led a legacy jQuery-to-React migration, reducing regression bugs by 40% through automated testing",
@@ -98,7 +101,7 @@ const Portfolio = () => {
     },
     {
       role: "Senior Software Engineer",
-      company: "Mazarin (Sweden-based business operations)",
+      company: "Mazarin (Sweden)",
       period: "September 2019 – May 2022",
       items: [
         "Migrated legacy C# systems to a React and .NET Core stack, reducing bugs by 40% with automated test coverage",
@@ -107,7 +110,7 @@ const Portfolio = () => {
     },
     {
       role: "Software Engineer",
-      company: "Mazarin (Sweden-based business operations)",
+      company: "Mazarin (Sweden)",
       period: "August 2017 – August 2019",
       items: [
         "Served as an offshore technical consultant for Total Merchant Services (USA)",
@@ -116,7 +119,7 @@ const Portfolio = () => {
     },
     {
       role: "Associate Software Engineer",
-      company: "Mazarin (Sweden-based business operations)",
+      company: "Mazarin (Sweden)",
       period: "September 2016 – September 2017",
       items: [
         "Built payment processing features for a platform handling $12B+ in annual transaction volume across 500K+ merchants",
@@ -125,7 +128,7 @@ const Portfolio = () => {
     },
     {
       role: "Trainee Software Engineer",
-      company: "Mazarin (Sweden-based business operations)",
+      company: "Mazarin (Sweden)",
       period: "September 2011 – September 2016",
       items: [
         "Maintained a part-time software internship while completing a full-time bachelor's engineering degree",
@@ -190,11 +193,11 @@ const Portfolio = () => {
       {/* Navigation */}
       <Spotlight />
       <nav className="fixed top-0 w-full z-50 bg-white/85 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <span className="text-xl font-bold bg-gradient-to-r from-indigo-700 to-indigo-500 bg-clip-text text-transparent">
             Nipuna Gomes
           </span>
-          <div className="flex items-center gap-3 md:gap-6 text-xs md:text-sm font-medium">
+          <div className="hidden sm:flex items-center gap-3 md:gap-6 text-xs md:text-sm font-medium">
             <a
               href="#about"
               className="hover:text-indigo-700 transition-colors"
@@ -215,7 +218,7 @@ const Portfolio = () => {
             </a>
             <a
               href="#education"
-              className="hidden sm:inline hover:text-indigo-700 transition-colors"
+              className="hover:text-indigo-700 transition-colors"
             >
               Credentials
             </a>
@@ -226,15 +229,47 @@ const Portfolio = () => {
               Contact
             </a>
           </div>
+          <button
+            type="button"
+            className="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+        {isMenuOpen && (
+          <div id="mobile-navigation" className="sm:hidden border-t border-slate-200 bg-white px-4 py-3 shadow-lg">
+            <div className="max-w-6xl mx-auto flex flex-col text-sm font-medium">
+              {[
+                ["About", "#about"],
+                ["Experience", "#experience"],
+                ["Projects", "#projects"],
+                ["Credentials", "#education"],
+                ["Contact", "#contact"],
+              ].map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="rounded-lg px-3 py-3 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Editorial Hero */}
       <section className="hero-section pt-28 md:pt-36 pb-14 md:pb-20 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-20 items-center">
           <div className="order-2 md:order-1">
-            <p className="text-xs uppercase tracking-[0.28em] text-indigo-700 mb-5">Tech Lead · Full Stack · AI Engineering</p>
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+            <p className="text-[0.65rem] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.28em] text-indigo-700 mb-5">Tech Lead · Full Stack · AI Engineering</p>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
               Nipuna Gomes<span className="text-indigo-700">.</span>
             </h1>
             <p className="text-slate-700 text-lg md:text-xl mb-8 max-w-2xl leading-relaxed">
@@ -263,9 +298,9 @@ const Portfolio = () => {
               <div className="absolute -inset-3 rounded-[2rem] border border-indigo-400/20 rotate-6" aria-hidden="true" />
               <div className="absolute -inset-1 rounded-[2rem] bg-gradient-to-br from-indigo-500/50 via-blue-500/10 to-emerald-400/30 blur-sm" aria-hidden="true" />
               <img src="images/new_dp_2026.png" alt="Nipuna Gomes, Tech Lead and full stack developer" className="relative w-full h-full object-cover rounded-[2rem] border border-slate-300 shadow-2xl" />
-              <div className="absolute -bottom-16 -left-5 md:-left-8 rounded-2xl border border-slate-300 bg-white/95 px-4 py-3 shadow-xl">
+              <div className="absolute -bottom-16 left-0 sm:-left-5 md:-left-8 max-w-[calc(100vw-3rem)] rounded-2xl border border-slate-300 bg-white/95 px-4 py-3 shadow-xl">
                 <p className="text-xs uppercase tracking-widest text-slate-600">Building with</p>
-                <p className="text-sm font-semibold text-slate-900 mt-1">.NET · Python · NEXT.js · React · AWS · AI</p>
+                <p className="text-xs sm:text-sm font-semibold text-slate-900 mt-1">.NET · Python · NEXT.js · React · AWS · AI</p>
               </div>
             </div>
           </div>
@@ -443,7 +478,7 @@ const Portfolio = () => {
       {/* Education & Certifications */}
       <section id="education" className="py-20">
         <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl font-bold mb-10 flex items-center gap-3">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-10 flex flex-wrap items-center gap-3">
             <Award className="text-amber-400" /> Education & Certifications
           </h2>
 
@@ -511,7 +546,7 @@ const Portfolio = () => {
               className="flex items-center justify-center gap-3 text-slate-700 hover:text-indigo-700 transition-colors bg-white px-6 py-4 rounded-xl border border-slate-200 hover:border-indigo-500/50 group"
             >
               <Mail className="w-5 h-5 text-indigo-600 group-hover:scale-110 transition-transform" />
-              <span className="font-medium">dkcnipunagomes@gmail.com</span>
+              <span className="font-medium break-all">dkcnipunagomes@gmail.com</span>
             </a>
 
             <a
@@ -528,7 +563,7 @@ const Portfolio = () => {
       </section>
 
       {/* Footer */}
-      <footer className="py-10 border-t border-slate-200 text-center text-slate-600 text-sm">
+      <footer className="px-6 py-10 border-t border-slate-200 text-center text-slate-600 text-sm">
         <p className="mb-1">
           © Nipuna C. Gomes. AWS Certified Tech Lead
           · React & .NET Full Stack Developer · Colombo, Sri Lanka
