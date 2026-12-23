@@ -489,10 +489,10 @@ const Portfolio = () => {
       {/* Contact Section */}
       <section id="contact" className="py-20 px-6 bg-indigo-50/70">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-2">Let's Work Together</h2>
+          {/* <h2 className="text-4xl font-bold mb-2">Get in touch</h2> */}
           <p className="text-slate-600 mb-8">
             <MapPin className="inline w-4 h-4 text-indigo-700" /> Colombo, Sri
-            Lanka (UTC+5:30) · Open to Remote
+            Lanka (UTC+5:30)
           </p>
 
           {/* Direct Contact Links */}
