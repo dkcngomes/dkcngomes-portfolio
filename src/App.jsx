@@ -273,7 +273,7 @@ const Portfolio = () => {
       </section>
 
       {/* Career proof points */}
-      <section className="px-6 pb-16 md:pb-20">
+{/*       <section className="px-6 pb-16 md:pb-20">
         <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 border-y border-slate-800/80 divide-x divide-slate-800/80">
           {[
             ["15+", "years in software"],
@@ -287,7 +287,7 @@ const Portfolio = () => {
             </div>
           ))}
         </div>
-      </section>
+      </section> */}
       {/* About & Skills Section — CV-targeted */}
       <section id="about" className="py-20 bg-slate-900/50">
         <div className="max-w-6xl mx-auto px-6">
